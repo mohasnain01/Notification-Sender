@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xsi:schemaLocation="
+          http://www.springframework.org/schema/beans
+          https://www.springframework.org/schema/beans/spring-beans.xsd
+          http://www.springframework.org/schema/context
+          https://www.springframework.org/schema/context/spring-context.xsd">
+
+    <context:annotation-config/>
+
+    <!-- Email Sender Bean -->
+    <bean id="emailSender"
+          class="com.meta.com_testyantra.EmailSender">
+        <constructor-arg name="from" value="xml@gmail.com"/>
+    </bean>
+
+    <!-- SMS Sender Bean -->
+    <bean id="smsSender"
+          class="com.meta.com_testyantra.SMSSender">
+        <constructor-arg name="from" value="Pyspider"/>
+    </bean>
+
+    <!-- Notification Bean -->
+    <bean id="notification"
+          class="com.meta.com_testyantra.Notification">
+        <constructor-arg name="id" value="101"/>
+        <constructor-arg name="recipient" value="Akash"/>
+        <constructor-arg name="sender" ref="emailSender"/>
+    </bean>
+
+</beans>
